@@ -5,9 +5,7 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 
-# Data and generated outputs (kept out of version control)
-data/*.xlsx
-data/*.csv
+# Generated outputs (recreated by running the notebook)
 outputs/*
 !outputs/.gitkeep
 

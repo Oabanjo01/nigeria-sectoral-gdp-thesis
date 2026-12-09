@@ -21,7 +21,7 @@ A quarterly master dataset of 140 observations (1990Q1 to 2024Q4) built from NBS
 
 Quarterly sectoral GDP for Nigeria was not published before 2010. Of the 140 GDP quarters, **60 are published observations (2010Q1 to 2024Q4) and 80 are temporally benchmarked** from published annual totals. A `GDP_OBSERVED` flag marks each row, and every test and model is run on both the full sample and the published-only sample so that results can be checked for sensitivity to the benchmarked history.
 
-The dataset is not included in this repository. See [`data/README.md`](data/README.md).
+The dataset is included in [`data/`](data/), with a description of every variable, its provenance and sources in [`data/README.md`](data/README.md).
 
 ## Methods
 
@@ -59,7 +59,8 @@ All figures below are produced by the notebook.
 ├── notebooks/
 │   └── nigeria_sectoral_gdp_analysis.ipynb   # full analysis, with saved outputs
 ├── data/
-│   └── README.md                             # where to place the dataset
+│   ├── Nigeria_Master_Dataset_QUARTERLY_1990Q1_2024Q4.xlsx
+│   └── README.md                             # variables, provenance and sources
 ├── outputs/                                  # tables and figures written here on local runs
 ├── requirements.txt
 └── README.md
@@ -67,20 +68,21 @@ All figures below are produced by the notebook.
 
 ## Running the notebook
 
-**In Google Colab:** open the notebook in Colab. It installs its own dependencies and asks you to upload the dataset if it cannot find it on Google Drive.
-
 **Locally:**
 
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/Oabanjo01/nigeria-sectoral-gdp-thesis.git
 cd nigeria-sectoral-gdp-thesis
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-# place the dataset in data/ (see data/README.md)
 jupyter notebook notebooks/nigeria_sectoral_gdp_analysis.ipynb
 ```
 
-Tables (`Table_*.csv`) and figures (`fig_*.png`) are written to `outputs/`.
+The notebook finds the dataset in `data/` automatically and writes its tables (`Table_*.csv`) and figures (`fig_*.png`) to `outputs/`. A full run takes a few minutes, most of it the 200-resample bootstrap.
+
+**In Google Colab:** open the notebook in Colab. It installs its own dependencies and asks you to upload the dataset from `data/` if it cannot find it on Google Drive.
+
+The saved outputs in the notebook come from a clean run of this repository, and the headline results above reproduce exactly. Bootstrap intervals can differ in the fourth decimal place across library versions.
 
 ## Team and acknowledgement
 
